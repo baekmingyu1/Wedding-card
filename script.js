@@ -14,16 +14,6 @@
 
   const shuttleNotice = document.getElementById("shuttle-notice");
   if (shuttleNotice?.open) {
-    const shortcuts = document.getElementById("shuttle-map-links");
-    if (shortcuts && hasMaps) {
-      for (const link of document.querySelectorAll("#directions .directions__links a:not([hidden])")) {
-        const shortcut = link.cloneNode(true);
-        shortcut.removeAttribute("id");
-        shortcut.querySelector("img").loading = "eager";
-        shortcuts.append(shortcut);
-      }
-      shortcuts.hidden = false;
-    }
     await new Promise((resolve) => shuttleNotice.addEventListener("close", resolve, { once: true }));
   }
 

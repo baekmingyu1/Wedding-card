@@ -13,27 +13,16 @@
   const content = window.WEDDING_CONTENT;
   document.getElementById("shuttle-boarding").textContent = content.shuttleBoarding;
   document.getElementById("shuttle-address").textContent = `${content.venue} · ${content.shuttleAddress}`;
-  const summary = document.getElementById("shuttle-summary");
-  const detail = document.getElementById("shuttle-detail");
-  const enlarge = document.getElementById("shuttle-enlarge");
-  const pan = document.getElementById("shuttle-pan");
-  const preview = enlarge.querySelector("img");
-  const guide = pan.querySelector("img");
-  preview.src = preview.dataset.src;
-  enlarge.addEventListener("click", () => {
-    if (!guide.hasAttribute("src")) guide.src = guide.dataset.src;
-    summary.hidden = true;
-    detail.hidden = false;
-    // Centre the enlarged sheet on the shuttle stop near its upper-right corner.
-    pan.scrollLeft = guide.clientWidth * .77 - pan.clientWidth / 2;
-    pan.scrollTop = guide.clientWidth * .34 - pan.clientHeight / 2;
-    pan.focus({ preventScroll: true });
-  });
-  document.getElementById("shuttle-reduce").addEventListener("click", () => {
-    detail.hidden = true;
-    summary.hidden = false;
-    enlarge.focus({ preventScroll: true });
-  });
+  const shortcuts = document.getElementById("shuttle-map-links");
+  for (const link of shortcuts.querySelectorAll("[data-map-url]")) {
+    let url;
+    try { url = new URL(content[link.dataset.mapUrl]); }
+    catch { continue; }
+    if (url.protocol !== "https:") continue;
+    link.href = url.href;
+    link.hidden = false;
+    shortcuts.hidden = false;
+  }
 
   notice.addEventListener("close", () => {
     document.documentElement.classList.remove("shuttle-notice-open");

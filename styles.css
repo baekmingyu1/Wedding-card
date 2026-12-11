@@ -37,16 +37,12 @@ html.shuttle-notice-open, html.shuttle-notice-open body { overflow: hidden; }
   background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer;
 }
 .shuttle-notice__body { overflow: auto; overscroll-behavior: contain; padding: 0 18px 16px; text-align: center; }
-.shuttle-notice__preview { display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--accent); cursor: zoom-in; }
-.shuttle-notice__preview img { display: block; width: 100%; height: auto; max-height: 36vh; object-fit: contain; }
-.shuttle-notice__preview > span { display: flex; min-height: 44px; align-items: center; justify-content: center; gap: 6px; border-top: 1px solid var(--line); font-size: 14px; }
-.shuttle-notice__info { margin: 4px 0 0; }
-.shuttle-notice__info > div { padding: 12px 4px 0; }
+.shuttle-notice__map { display: block; margin-top: 16px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.shuttle-notice__map img { display: block; width: 100%; height: auto; max-height: 36vh; object-fit: contain; }
+.shuttle-notice__info { margin: 0; }
+.shuttle-notice__info > div + div { padding-top: 12px; }
 .shuttle-notice__info dt { color: var(--accent); font-size: 14px; font-weight: 700; }
 .shuttle-notice__info dd { margin: 3px 0 0; font-size: 16px; line-height: 1.55; word-break: keep-all; text-wrap: balance; }
-.shuttle-notice__pan { height: min(58vh, 600px); overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 12px; }
-.shuttle-notice__pan img { display: block; width: 1080px; max-width: none; height: auto; }
-#shuttle-reduce { margin-top: 10px; }
 h1, h2, h3, p { word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
 h1, h2, h3 { font-weight: 400; }
 h2 { margin: 16px 0 0; font-size: clamp(42px, 6vw, 76px); line-height: 1.17; letter-spacing: -.065em; }
