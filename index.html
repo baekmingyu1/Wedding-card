@@ -25,7 +25,7 @@
   <script src="opening-images.js" defer></script>
   <script src="gallery-images.js" defer></script>
   <script src="content.js?v=41"></script>
-  <script src="script.js?v=84" defer></script>
+  <script src="script.js?v=85" defer></script>
 </head>
 <body>
   <dialog class="shuttle-notice" id="shuttle-notice" aria-labelledby="shuttle-title">
@@ -34,7 +34,7 @@
       <form method="dialog"><button class="shuttle-notice__action" autofocus>닫기</button></form>
     </header>
     <div class="shuttle-notice__body">
-      <div id="shuttle-summary">
+      <div id="shuttle-summary" class="directions__content">
         <button class="shuttle-notice__preview" id="shuttle-enlarge" type="button" aria-controls="shuttle-detail">
           <img data-src="assets/location/shuttle-map.webp" width="900" height="746" alt="선정릉역 1번 출구와 아르베 웨딩 위치 약도">
           <span>약도 확대 <span aria-hidden="true">＋</span></span>
@@ -43,6 +43,7 @@
           <div><dt>셔틀 탑승</dt><dd id="shuttle-boarding"></dd></div>
           <div><dt>예식장 주소</dt><dd id="shuttle-address"></dd></div>
         </dl>
+        <nav id="shuttle-map-links" class="directions__links" aria-label="예식장 지도 바로가기" hidden></nav>
       </div>
       <div id="shuttle-detail" hidden>
         <div class="shuttle-notice__pan" id="shuttle-pan" role="region" aria-label="확대한 약도" tabindex="0">
