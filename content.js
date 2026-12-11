@@ -27,7 +27,7 @@ window.WEDDING_CONTENT = {
   ],
   venue: "아르베 웨딩",
   address: "서울 강남구 봉은사로 302",
-  shuttleBoarding: "선정릉역 1번 출구에서 50m 앞\n5~7분 간격 운행\n웨딩홀 입구 하차",
+  shuttleBoarding: "선정릉역 1번 출구에서 50m 앞\n5~7분 간격 운행 및 웨딩홀 입구 하차",
   shuttleAddress: "서울특별시 강남구 봉은사로 302",
   naverMapUrl: "https://naver.me/xsZ9NoRb",
   // Naver Cloud Maps 공개 Key ID. Web Dynamic Map 활성화 및 Web 서비스 URL 등록 필요.
