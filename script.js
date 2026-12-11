@@ -4,8 +4,26 @@
   const content = window.WEDDING_CONTENT;
   if (!content) return;
 
+  const hasMaps = [
+    setExternalLink("naver-map-link", content.naverMapUrl),
+    setExternalLink("kakao-map-link", content.kakaoMapUrl),
+    setExternalLink("google-map-link", content.googleMapUrl),
+    setExternalLink("tmap-link", content.tmapUrl)
+  ].some(Boolean);
+  document.getElementById("map-pending").hidden = hasMaps;
+
   const shuttleNotice = document.getElementById("shuttle-notice");
   if (shuttleNotice?.open) {
+    const shortcuts = document.getElementById("shuttle-map-links");
+    if (shortcuts && hasMaps) {
+      for (const link of document.querySelectorAll("#directions .directions__links a:not([hidden])")) {
+        const shortcut = link.cloneNode(true);
+        shortcut.removeAttribute("id");
+        shortcut.querySelector("img").loading = "eager";
+        shortcuts.append(shortcut);
+      }
+      shortcuts.hidden = false;
+    }
     await new Promise((resolve) => shuttleNotice.addEventListener("close", resolve, { once: true }));
   }
 
@@ -693,13 +711,6 @@
     busStopsHost.append(block);
   }
 
-  const hasMaps = [
-    setExternalLink("naver-map-link", content.naverMapUrl),
-    setExternalLink("kakao-map-link", content.kakaoMapUrl),
-    setExternalLink("google-map-link", content.googleMapUrl),
-    setExternalLink("tmap-link", content.tmapUrl)
-  ].some(Boolean);
-  document.getElementById("map-pending").hidden = hasMaps;
   function initVenueMap() {
     const root = document.getElementById("venue-map");
     const canvas = document.getElementById("venue-map-canvas");
