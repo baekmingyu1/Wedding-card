@@ -30,8 +30,10 @@ html.shuttle-notice-open, html.shuttle-notice-open body { overflow: hidden; }
 }
 .shuttle-notice[open] { display: flex; flex-direction: column; }
 .shuttle-notice::backdrop { background: #eee8e2; }
-.shuttle-notice__header { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; }
+.shuttle-notice__header { display: grid; flex: none; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; padding: 12px 18px; }
 .shuttle-notice__header h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.04em; }
+.shuttle-notice__when { grid-column: 1 / -1; color: var(--muted); font-size: 15px; line-height: 1.5; word-break: keep-all; }
+.shuttle-notice__when strong { color: var(--ink); white-space: nowrap; }
 .shuttle-notice__action {
   min-height: 44px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 12px;
   background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer;
