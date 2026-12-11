@@ -16,7 +16,7 @@ if (!stamp || calendar !== createCalendar(await readCalendarContent(), stamp) ||
     !html.includes('href="wedding.ics"')) {
   throw new Error("일정 파일 또는 HTML 링크가 현재 예식 정보와 일치하지 않습니다.");
 }
-const assets = ["styles", "play-pause", "opening-images", "gallery-images", "content", "script"];
+const assets = ["styles", "play-pause", "opening-images", "gallery-images", "content", "shuttle-notice", "script"];
 for (const name of assets) {
   const matching = files.filter((file) => file.startsWith(`${name}.`) && /\.[a-f0-9]{10}\.(?:css|js)$/.test(file));
   if (matching.length !== 1) throw new Error(`${name}의 해시 파일 수가 1개가 아닙니다.`);
@@ -53,10 +53,13 @@ const gallerySandbox = { window: {} };
 runInNewContext(await readFile(join(output, galleryManifest), "utf8"), gallerySandbox);
 const galleryPhotos = gallerySandbox.window.GALLERY_IMAGES;
 const sourceGalleryCount = (await readdir(join(root, "assets", "gallery"))).filter((name) => /\.jpe?g$/i.test(name)).length;
-if (!Array.isArray(galleryPhotos) || galleryPhotos.length !== sourceGalleryCount) {
+// Original JPGs are gitignored. Always verify the manifest and its deployed files.
+if (!Array.isArray(galleryPhotos) || !galleryPhotos.length ||
+    (sourceGalleryCount > 0 && galleryPhotos.length !== sourceGalleryCount)) {
   throw new Error("갤러리 사진 목록과 원본 사진 수가 다릅니다.");
 }
 for (const photo of galleryPhotos) {
+  await access(join(output, photo.src));
   for (const path of photo.srcset.split(", ").map((candidate) => candidate.split(" ")[0])) {
     await access(join(output, path));
   }
@@ -65,6 +68,9 @@ if ((await readdir(join(output, "assets", "gallery"))).some((name) => /\.jpe?g$/
   throw new Error("갤러리 원본 JPG가 배포 폴더에 포함됐습니다.");
 }
 await access(join(output, "assets", "share", "kakao-thumbnail.jpg"));
+for (const name of ["shuttle-map.webp", "shuttle-guide.webp"]) {
+  await access(join(output, "assets", "location", name));
+}
 const mobileBytes = (await Promise.all(photos.map(async (photo) => {
   const candidate = photo.mobileSrcset.split(", ").at(-1).split(" ")[0];
   return (await stat(join(output, candidate))).size;

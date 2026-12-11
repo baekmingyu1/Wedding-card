@@ -27,6 +27,8 @@ window.WEDDING_CONTENT = {
   ],
   venue: "아르베 웨딩",
   address: "서울 강남구 봉은사로 302",
+  shuttleBoarding: "선정릉역 1번 출구에서 50m 앞 · 5~7분 간격 운행 · 웨딩홀 입구 하차",
+  shuttleAddress: "서울특별시 강남구 봉은사로 302",
   naverMapUrl: "https://naver.me/xsZ9NoRb",
   // Naver Cloud Maps 공개 Key ID. Web Dynamic Map 활성화 및 Web 서비스 URL 등록 필요.
   naverMapKeyId: "vr5i2viwvu",
@@ -66,6 +68,6 @@ window.WEDDING_CONTENT = {
     { side: "신부 측", label: "신부 어머니", bank: "농협은행", number: "421014-56-037167", holder: "전영숙" }
   ],
   // Generated from assets/opening/DSC*.jpg by npm run images.
-  openingPhotos: window.OPENING_IMAGES || [],
-  galleryPhotos: window.GALLERY_IMAGES || []
+  get openingPhotos() { return window.OPENING_IMAGES || []; },
+  get galleryPhotos() { return window.GALLERY_IMAGES || []; }
 };
